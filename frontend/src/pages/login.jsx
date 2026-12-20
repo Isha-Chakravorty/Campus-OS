@@ -159,21 +159,21 @@ function Login() {
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "8px" }}>
             <button
               type="button"
-              onClick={() => quickFill("admin@campus.edu", "admin123")}
+              onClick={() => quickFill("admin@uni.com", "password123")}
               style={quickBtnStyle("#dbeafe", "#1e40af")}
             >
               Admin
             </button>
             <button
               type="button"
-              onClick={() => quickFill("faculty@campus.edu", "faculty123")}
+              onClick={() => quickFill("sharma@uni.com", "password123")}
               style={quickBtnStyle("#d1fae5", "#065f46")}
             >
               Faculty
             </button>
             <button
               type="button"
-              onClick={() => quickFill("student@campus.edu", "student123")}
+              onClick={() => quickFill("cse3a1@uni.com", "password123")}
               style={quickBtnStyle("#fef3c7", "#92400e")}
             >
               Student

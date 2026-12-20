@@ -55,9 +55,9 @@ You can sign in immediately using any of the pre-configured accounts:
 
 | Role | Email | Password | Access Scope |
 |---|---|---|---|
-| **Admin** | `admin@uni.com` | `admin123` | Full Governance, Approvals, Conflicts, Timetable, Simulation, Audit |
-| **Faculty** | `faculty1@uni.com` | `faculty123` | Faculty Dashboard, Timetable, Space Reservation |
-| **Student** | `student1@uni.com` | `student123` | Student Dashboard, Schedule, Space Booking, AI Copilot |
+| **Admin** | `admin@uni.com` | `password123` | Full Governance, Approvals, Conflicts, Timetable, Simulation, Audit |
+| **Faculty** | `sharma@uni.com` | `password123` | Faculty Dashboard, Timetable, Space Reservation |
+| **Student** | `cse3a1@uni.com` | `password123` | Student Dashboard, Schedule, Space Booking, AI Copilot |
 
 ---
 
