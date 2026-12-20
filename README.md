@@ -346,14 +346,14 @@ npm run build
 
 ## Documentation Index
 
-Additional engineering and audit reports are included in the repository root:
+Additional engineering and audit reports (kept for reference in [`reports/`](reports/)) include:
 
 - [`RUN_CAMPUS_OS.md`](RUN_CAMPUS_OS.md) — Windows launcher guide
-- [`SRM_KTR_DATA_RESEARCH.md`](SRM_KTR_DATA_RESEARCH.md) — Campus dataset research & provenance
-- [`PHASE_2_CORE_WORKFLOW_REPORT.md`](PHASE_2_CORE_WORKFLOW_REPORT.md) — Booking, approval & conflict workflows
-- [`PHASE_3_FRONTEND_TRANSFORMATION_REPORT.md`](PHASE_3_FRONTEND_TRANSFORMATION_REPORT.md) — UI/UX transformation
-- [`PHASE_4_INTELLIGENCE_ENGINE_REPORT.md`](PHASE_4_INTELLIGENCE_ENGINE_REPORT.md) — Optimization, Copilot & simulation engine
-- [`PHASE_5_PRODUCTION_HARDENING_REPORT.md`](PHASE_5_PRODUCTION_HARDENING_REPORT.md) — Security, observability & hardening
+- [`reports/SRM_KTR_DATA_RESEARCH.md`](reports/SRM_KTR_DATA_RESEARCH.md) — Campus dataset research & provenance
+- [`reports/PHASE_2_CORE_WORKFLOW_REPORT.md`](reports/PHASE_2_CORE_WORKFLOW_REPORT.md) — Booking, approval & conflict workflows
+- [`reports/PHASE_3_FRONTEND_TRANSFORMATION_REPORT.md`](reports/PHASE_3_FRONTEND_TRANSFORMATION_REPORT.md) — UI/UX transformation
+- [`reports/PHASE_4_INTELLIGENCE_ENGINE_REPORT.md`](reports/PHASE_4_INTELLIGENCE_ENGINE_REPORT.md) — Optimization, Copilot & simulation engine
+- [`reports/PHASE_5_PRODUCTION_HARDENING_REPORT.md`](reports/PHASE_5_PRODUCTION_HARDENING_REPORT.md) — Security, observability & hardening
 
 ---
 
