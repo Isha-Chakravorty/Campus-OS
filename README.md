@@ -359,4 +359,4 @@ Additional engineering and audit reports (kept for reference in [`reports/`](rep
 
 ## License
 
-MIT — see [`LICENSE`](LICENSE).
+MIT — see [`LICENSE`](LICENSE). Portions of the initial timetabling foundation are derived from [`Rishikach11/Smart-Campus-Timetabling-Resource-Allocation`](https://github.com/Rishikach11/Smart-Campus-Timetabling-Resource-Allocation) under the MIT License; subsequent Campus OS extensions are copyright © 2026 Isha Chakravorty.
