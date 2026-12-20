@@ -1,0 +1,252 @@
+[
+  {
+    "route": "/admin/dashboard",
+    "purpose": "Admin Dashboard Route Guard",
+    "role": "UNAUTH",
+    "status": "PASS",
+    "expected": "Redirect to /login",
+    "actual": "Redirected to /login",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/spaces",
+    "purpose": "Spaces Explorer Route Guard",
+    "role": "UNAUTH",
+    "status": "PASS",
+    "expected": "Redirect to /login",
+    "actual": "Redirected to /login",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/copilot",
+    "purpose": "AI Copilot Route Guard",
+    "role": "UNAUTH",
+    "status": "PASS",
+    "expected": "Redirect to /login",
+    "actual": "Redirected to /login",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/",
+    "purpose": "Root Public Fallback",
+    "role": "UNAUTH",
+    "status": "PASS",
+    "expected": "Redirect unauth to /login",
+    "actual": "Redirected to /login",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/admin/dashboard",
+    "purpose": "Admin Command Center",
+    "role": "ADMIN",
+    "status": "PASS",
+    "expected": "Load operational telemetry",
+    "actual": "Loaded with verified SRM telemetry",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/spaces",
+    "purpose": "Spaces Registry & Smart Match",
+    "role": "ADMIN",
+    "status": "PASS",
+    "expected": "Render 16 verified spaces",
+    "actual": "Rendered 16 verified spaces with filters and search",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/spaces/:id",
+    "purpose": "Direct Space Detail Inspection",
+    "role": "ADMIN",
+    "status": "PASS",
+    "expected": "Open Turing Hall directly",
+    "actual": "Opened Turing Hall directly with 120-seat capacity",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/copilot",
+    "purpose": "Autonomous Campus Copilot Query",
+    "role": "ADMIN",
+    "status": "PASS",
+    "expected": "Return grounded recommendation cards",
+    "actual": "Grounded query returned contextual Tech Park recommendation cards",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/admin/approvals",
+    "purpose": "Approval Queue & Ledger",
+    "role": "ADMIN",
+    "status": "PASS",
+    "expected": "Display pending booking requests",
+    "actual": "Displayed real pending requests with approval action controls",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/admin/conflicts",
+    "purpose": "Conflict Detection & Resolution",
+    "role": "ADMIN",
+    "status": "PASS",
+    "expected": "Detect overlaps and timetable clashes",
+    "actual": "Loaded conflict detection matrix without errors",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/admin/analytics",
+    "purpose": "Resource Utilization Analytics",
+    "role": "ADMIN",
+    "status": "PASS",
+    "expected": "Compute 40h/wk utilization breakdown",
+    "actual": "Rendered building breakdown, space rankings, and hourly heatmap",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/simulation",
+    "purpose": "Zero-Mutation Simulation Lab",
+    "role": "ADMIN",
+    "status": "PASS",
+    "expected": "Execute What-If scenario impact modeling",
+    "actual": "Executed Turing Hall scenario modeling with zero database mutation",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/admin/timetable",
+    "purpose": "Academic Timetable Engine",
+    "role": "ADMIN",
+    "status": "PASS",
+    "expected": "Manage batches and timetable generation",
+    "actual": "Loaded batch timetable generator with solver controls",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/admin/audit",
+    "purpose": "Governance Provenance Ledger",
+    "role": "ADMIN",
+    "status": "PASS",
+    "expected": "Fetch cryptographic audit trail",
+    "actual": "Loaded immutable event ledger from /api/audit",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/admin/audit (Refresh)",
+    "purpose": "Route Refresh Persistence",
+    "role": "ADMIN",
+    "status": "PASS",
+    "expected": "Remain on route after browser refresh",
+    "actual": "Browser reload maintained authenticated state on /admin/audit without redirect",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/student/dashboard",
+    "purpose": "Student Workspace & Metrics",
+    "role": "STUDENT",
+    "status": "PASS",
+    "expected": "Render student dashboard",
+    "actual": "Loaded Student Dashboard with active bookings and timetable",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/my-bookings",
+    "purpose": "Student Reservations & Requests",
+    "role": "STUDENT",
+    "status": "PASS",
+    "expected": "Load user confirmed and pending bookings",
+    "actual": "Rendered student bookings and pending reservations",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/student/timetable",
+    "purpose": "Student Academic Timetable",
+    "role": "STUDENT",
+    "status": "PASS",
+    "expected": "Render batch timetable grid",
+    "actual": "Rendered enrolled courses and allocated lecture venues",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/spaces",
+    "purpose": "Student Space Discovery",
+    "role": "STUDENT",
+    "status": "PASS",
+    "expected": "Allow students to browse spaces",
+    "actual": "Student can browse and filter campus spaces",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/simulation (Guard)",
+    "purpose": "Role Authorization Boundary",
+    "role": "STUDENT",
+    "status": "PASS",
+    "expected": "Render 403 Access Denied view",
+    "actual": "Properly rendered 403 Access Restricted view without redirecting to login",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/faculty/dashboard",
+    "purpose": "Faculty Workspace & Teaching Load",
+    "role": "FACULTY",
+    "status": "PASS",
+    "expected": "Render faculty dashboard",
+    "actual": "Loaded Faculty Dashboard with teaching metrics and schedule",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/faculty/timetable",
+    "purpose": "Faculty Assigned Schedule",
+    "role": "FACULTY",
+    "status": "PASS",
+    "expected": "Render faculty teaching timetable",
+    "actual": "Rendered assigned classes, batches, and venue locations",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/dashboard (Alias)",
+    "purpose": "Role Adaptive Route Redirection",
+    "role": "FACULTY",
+    "status": "PASS",
+    "expected": "Forward to /faculty/dashboard",
+    "actual": "Forwarded automatically to /faculty/dashboard",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "/timetable (Alias)",
+    "purpose": "Role Adaptive Route Redirection",
+    "role": "FACULTY",
+    "status": "PASS",
+    "expected": "Forward to /faculty/timetable",
+    "actual": "Forwarded automatically to /faculty/timetable",
+    "rootCause": "None",
+    "fix": "Verified"
+  },
+  {
+    "route": "History.back()",
+    "purpose": "Browser Back/Forward Navigation",
+    "role": "FACULTY",
+    "status": "PASS",
+    "expected": "Navigate back cleanly without login redirect",
+    "actual": "Returned to /faculty/dashboard maintaining authenticated state",
+    "rootCause": "None",
+    "fix": "Verified"
+  }
+]

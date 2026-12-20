@@ -11,7 +11,7 @@ function Navbar() {
     try {
       user = jwtDecode(token);
     } catch {
-      // invalid token — will be handled by ProtectedRoute
+      // invalid token
     }
   }
 
@@ -20,30 +20,49 @@ function Navbar() {
     navigate("/login");
   };
 
+  const effectiveRole = localStorage.getItem("role") || user?.role;
+
   const dashboardPath =
-    user?.role === "ADMIN" ? "/admin/dashboard" :
-    user?.role === "FACULTY" ? "/faculty/dashboard" :
+    effectiveRole === "ADMIN" ? "/admin/dashboard" :
+    effectiveRole === "FACULTY" ? "/faculty/dashboard" :
     "/student/dashboard";
 
   const navLinks = [];
-  if (user?.role === "ADMIN") {
+  if (effectiveRole === "ADMIN") {
     navLinks.push({ to: "/admin/timetable", label: "Timetable Management" });
-  }
-  if (user?.role === "STUDENT") {
-    navLinks.push({ to: "/student/timetable", label: "My Timetable" });
-  }
-  if (user?.role === "FACULTY") {
+    navLinks.push({ to: "/spaces", label: "Spaces" });
+    navLinks.push({ to: "/admin/approvals", label: "Approvals" });
+    navLinks.push({ to: "/admin/conflicts", label: "Conflict Center" });
+    navLinks.push({ to: "/admin/analytics", label: "Analytics" });
+    navLinks.push({ to: "/simulation", label: "Simulation" });
+    navLinks.push({ to: "/copilot", label: "AI Copilot" });
+  } else if (effectiveRole === "FACULTY") {
     navLinks.push({ to: "/faculty/timetable", label: "My Schedule" });
+    navLinks.push({ to: "/spaces", label: "Spaces & Booking" });
+    navLinks.push({ to: "/my-bookings", label: "My Bookings" });
+    navLinks.push({ to: "/copilot", label: "AI Copilot" });
+  } else {
+    // STUDENT
+    navLinks.push({ to: "/student/timetable", label: "My Timetable" });
+    navLinks.push({ to: "/spaces", label: "Browse Spaces" });
+    navLinks.push({ to: "/my-bookings", label: "My Bookings" });
+    navLinks.push({ to: "/copilot", label: "AI Copilot" });
   }
 
-  const isActive = (path) => location.pathname === path;
+  const isActive = (path) => {
+    if (location.pathname === path) return true;
+    if (path === "/spaces" && location.pathname.startsWith("/spaces")) return true;
+    if ((path === "/copilot" || path === "/ai") && (location.pathname === "/copilot" || location.pathname === "/ai")) return true;
+    if ((path === "/bookings" || path === "/my-bookings") && (location.pathname === "/bookings" || location.pathname === "/my-bookings")) return true;
+    return false;
+  };
 
   const roleBadgeColor = {
     ADMIN: { bg: "#dbeafe", color: "#1e40af" },
     FACULTY: { bg: "#d1fae5", color: "#065f46" },
     STUDENT: { bg: "#fef3c7", color: "#92400e" },
   };
-  const badge = roleBadgeColor[user?.role] || { bg: "#f1f5f9", color: "#64748b" };
+  const badge = roleBadgeColor[effectiveRole] || { bg: "#f1f5f9", color: "#64748b" };
 
   return (
     <nav style={{
@@ -55,17 +74,19 @@ function Navbar() {
       borderBottom: "1px solid #e2e8f0",
       marginBottom: "28px",
       boxShadow: "0 1px 3px rgba(0,0,0,0.06)",
+      flexWrap: "wrap",
+      gap: "12px",
     }}>
       {/* Brand */}
       <Link
         to={dashboardPath}
         style={{ fontWeight: 700, fontSize: "17px", color: "#0f172a", textDecoration: "none", display: "flex", alignItems: "center", gap: "8px" }}
       >
-        🎓 <span>Smart Campus</span>
+        🎓 <span>Smart Campus OS</span>
       </Link>
 
       {/* Nav links */}
-      <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "4px", flexWrap: "wrap" }}>
         <NavLink to={dashboardPath} active={isActive(dashboardPath)}>Dashboard</NavLink>
         {navLinks.map((link) => (
           <NavLink key={link.to} to={link.to} active={isActive(link.to)}>
@@ -122,14 +143,15 @@ function NavLink({ to, active, children }) {
     <Link
       to={to}
       style={{
-        padding: "6px 14px",
+        padding: "6px 12px",
         borderRadius: "6px",
-        fontSize: "14px",
+        fontSize: "13px",
         fontWeight: active ? 600 : 400,
         color: active ? "#3b82f6" : "#475569",
         background: active ? "#eff6ff" : "transparent",
         textDecoration: "none",
         transition: "background 0.15s",
+        whiteSpace: "nowrap",
       }}
     >
       {children}

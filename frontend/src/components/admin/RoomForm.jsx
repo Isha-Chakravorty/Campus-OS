@@ -1,7 +1,7 @@
 // src/components/admin/RoomForm.jsx
 import { useState, useEffect } from "react";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function RoomForm() {
   const [formData, setFormData] = useState({ roomNumber: "", capacity: 30, type: "CLASSROOM" });

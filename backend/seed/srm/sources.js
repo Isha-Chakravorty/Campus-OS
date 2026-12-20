@@ -1,0 +1,77 @@
+/**
+ * SRM KTR Public & Official Source Provenance Registry
+ * All URLs and citations derive from official srmist.edu.in subdomains.
+ */
+
+module.exports = {
+  SHBF_PORTAL: {
+    id: "SRC_SHBF_001",
+    title: "SRM Hall Booking Facility (SHBF) Portal",
+    url: "https://shbf.srmist.edu.in/",
+    domain: "shbf.srmist.edu.in",
+    verifiedAt: "2026-09-29",
+    status: "VERIFIED_OFFICIAL",
+    sourceType: "PORTAL_SPECIFICATION",
+    description: "Official venue and auditorium reservation system with published capacities and locations.",
+  },
+  CAMPUS_OVERVIEW: {
+    id: "SRC_KTR_CAMPUS_001",
+    title: "SRMIST Kattankulathur Campus Infrastructure Overview",
+    url: "https://www.srmist.edu.in/about-us/campus-infrastructure/",
+    domain: "srmist.edu.in",
+    verifiedAt: "2026-09-29",
+    status: "VERIFIED_OFFICIAL",
+    sourceType: "OFFICIAL_WEB_PAGE",
+    description: "Official campus overview stating 42 blocks across 250+ acres and 15-storey landmark buildings.",
+  },
+  CENTRAL_LIBRARY: {
+    id: "SRC_LIB_001",
+    title: "SRMIST Central Library Infrastructure",
+    url: "https://library.srmist.edu.in/",
+    domain: "library.srmist.edu.in",
+    verifiedAt: "2026-09-29",
+    status: "VERIFIED_OFFICIAL",
+    sourceType: "LIBRARY_PORTAL",
+    description: "Documentation of 1.50 lakh sq. ft. central library located on Ground + 3 floors in UB Block with RFID.",
+  },
+  SPORTS_DIRECTORATE: {
+    id: "SRC_SPORTS_001",
+    title: "Directorate of Sports Facilities — Kattankulathur",
+    url: "https://www.srmist.edu.in/sports/",
+    domain: "srmist.edu.in",
+    verifiedAt: "2026-09-29",
+    status: "VERIFIED_OFFICIAL",
+    sourceType: "DIRECTORATE_PAGE",
+    description: "Details on Dr. T.R. Paarivendhar Olympic-sized aquatic complex, AC indoor stadium, synthetic badminton courts.",
+  },
+  TRANSPORT_OFFICE: {
+    id: "SRC_TRANSPORT_001",
+    title: "SRMIST Transport Services & Shuttle Fleet",
+    url: "https://www.srmist.edu.in/campus-life/transport/",
+    domain: "srmist.edu.in",
+    verifiedAt: "2026-09-29",
+    status: "VERIFIED_OFFICIAL",
+    sourceType: "OFFICIAL_FACILITY_PAGE",
+    description: "Fleet of AC/Non-AC buses, internal campus shuttle services, and electric golf cars.",
+  },
+  SCHOOL_OF_COMPUTING: {
+    id: "SRC_SOC_001",
+    title: "SRMIST School of Computing — Departments",
+    url: "https://www.srmist.edu.in/faculty-of-engineering-and-technology/school-of-computing/",
+    domain: "srmist.edu.in",
+    verifiedAt: "2026-09-29",
+    status: "VERIFIED_OFFICIAL",
+    sourceType: "ACADEMIC_PORTAL",
+    description: "Official departments under School of Computing (CTech, NWC, CInt, DSBS).",
+  },
+  DEMO_OPERATIONAL: {
+    id: "SRC_DEMO_001",
+    title: "SRM Campus OS Simulation & Demo Engine",
+    url: "local://srm-campus-os/simulation",
+    domain: "campus-os.local",
+    verifiedAt: "2026-09-29",
+    status: "DEMO_DATA",
+    sourceType: "PROTOTYPE_SIMULATION",
+    description: "Synthetic bookings, reservations, and sample operational records for hackathon demonstration.",
+  },
+};

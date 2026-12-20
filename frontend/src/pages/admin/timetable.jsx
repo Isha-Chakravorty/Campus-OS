@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import Navbar from "../../components/navbar";
+import AppShell from "../../components/AppShell";
+import { ProvenanceBadge } from "../../components/common/UIComponents";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 const DAYS_ORDER = ["MON", "TUE", "WED", "THU", "FRI"];
 const DAY_LABELS = { MON: "Monday", TUE: "Tuesday", WED: "Wednesday", THU: "Thursday", FRI: "Friday" };
@@ -21,12 +22,15 @@ function AdminTimetable() {
   useEffect(() => {
     fetch(`${API_URL}/api/batch`, { headers })
       .then((res) => res.json())
-      .then(setBatches)
+      .then((data) => setBatches(Array.isArray(data) ? data : []))
       .catch(() => setMessage("Failed to load batches"));
   }, []);
 
   const loadTimetable = async (id) => {
-    if (!id) { setTimetable(null); return; }
+    if (!id) {
+      setTimetable(null);
+      return;
+    }
     try {
       const res = await fetch(`${API_URL}/api/timetable/batch/${id}`, { headers });
       const data = await res.json();
@@ -54,7 +58,10 @@ function AdminTimetable() {
   };
 
   const generateTimetable = async () => {
-    if (!batchId) { setMessage("Please select a batch first."); return; }
+    if (!batchId) {
+      setMessage("Please select a batch first.");
+      return;
+    }
     setLoading(true);
     setMessage("Generating timetable...");
     try {
@@ -89,7 +96,6 @@ function AdminTimetable() {
     setLoading(true);
     setMessage("Resetting timetable...");
     try {
-      // Step 1: Reset
       const resetRes = await fetch(`${API_URL}/api/timetable/batch/${batchId}`, {
         method: "DELETE",
         headers,
@@ -100,7 +106,6 @@ function AdminTimetable() {
       setTimetable(null);
       setTimetableStatus("pending");
 
-      // Step 2: Regenerate
       const genRes = await fetch(`${API_URL}/api/generate/batch/${batchId}`, {
         method: "POST",
         headers,
@@ -126,18 +131,38 @@ function AdminTimetable() {
 
   const statusConfig = {
     generated: { bg: "#d1fae5", color: "#065f46", label: "✅ Generated" },
-    partial:   { bg: "#fef3c7", color: "#92400e", label: "⚠️ Partial" },
-    pending:   { bg: "#f1f5f9", color: "#64748b", label: "📋 Pending" },
+    partial: { bg: "#fef3c7", color: "#92400e", label: "⚠️ Partial" },
+    pending: { bg: "#f1f5f9", color: "#64748b", label: "📋 Pending" },
   };
   const sc = statusConfig[timetableStatus] || statusConfig.pending;
 
   return (
-    <div style={{ fontFamily: "sans-serif", padding: "24px", maxWidth: "960px", margin: "0 auto" }}>
-      <Navbar />
-      <h1 style={{ marginBottom: "20px" }}>Timetable Management</h1>
+    <AppShell>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
+        <div>
+          <h1 style={{ margin: "0 0 4px 0", fontSize: "24px", color: "#0f172a" }}>Timetable Management</h1>
+          <p style={{ margin: 0, color: "#64748b", fontSize: "14px" }}>
+            Automated conflict-free scheduling and lecture allocations for SRMIST batches.
+          </p>
+        </div>
+        <ProvenanceBadge status="VERIFIED_OFFICIAL" />
+      </div>
 
       {/* Controls */}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "center", marginBottom: "16px", padding: "16px", background: "#f8fafc", borderRadius: "8px", border: "1px solid #e2e8f0" }}>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "12px",
+          alignItems: "center",
+          marginBottom: "16px",
+          padding: "16px",
+          background: "#fff",
+          borderRadius: "8px",
+          border: "1px solid #e2e8f0",
+          boxShadow: "0 1px 3px rgba(0,0,0,0.05)",
+        }}
+      >
         <div>
           <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#475569", marginBottom: "4px" }}>
             Select Batch
@@ -145,7 +170,14 @@ function AdminTimetable() {
           <select
             value={batchId}
             onChange={handleBatchChange}
-            style={{ padding: "8px 12px", border: "1px solid #cbd5e1", borderRadius: "6px", fontSize: "14px", minWidth: "260px", background: "#fff" }}
+            style={{
+              padding: "8px 12px",
+              border: "1px solid #cbd5e1",
+              borderRadius: "6px",
+              fontSize: "14px",
+              minWidth: "260px",
+              background: "#fff",
+            }}
           >
             <option value="">— Choose a batch —</option>
             {batches.map((b, idx) => (
@@ -157,7 +189,17 @@ function AdminTimetable() {
         </div>
 
         {batchId && (
-          <span style={{ marginTop: "20px", padding: "4px 12px", borderRadius: "999px", fontSize: "13px", fontWeight: 600, background: sc.bg, color: sc.color }}>
+          <span
+            style={{
+              marginTop: "20px",
+              padding: "4px 12px",
+              borderRadius: "999px",
+              fontSize: "13px",
+              fontWeight: 600,
+              background: sc.bg,
+              color: sc.color,
+            }}
+          >
             {sc.label}
           </span>
         )}
@@ -183,12 +225,34 @@ function AdminTimetable() {
 
       {/* Confirmation Modal */}
       {showConfirm && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.4)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000 }}>
-          <div style={{ background: "#fff", borderRadius: "12px", padding: "28px", maxWidth: "420px", width: "90%", boxShadow: "0 20px 60px rgba(0,0,0,0.2)" }}>
-            <h2 style={{ marginTop: 0, color: "#1e293b" }}>Confirm Reset</h2>
-            <p style={{ color: "#475569" }}>
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0,0,0,0.4)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 1000,
+          }}
+        >
+          <div
+            style={{
+              background: "#fff",
+              borderRadius: "12px",
+              padding: "28px",
+              maxWidth: "420px",
+              width: "90%",
+              boxShadow: "0 20px 60px rgba(0,0,0,0.2)",
+            }}
+          >
+            <h2 style={{ marginTop: 0, color: "#1e293b", fontSize: "18px" }}>Confirm Reset</h2>
+            <p style={{ color: "#475569", fontSize: "14px" }}>
               This will <strong>delete all existing timetable entries</strong> for{" "}
-              <strong>{selectedBatch?.department?.name} Sem {selectedBatch?.semester}</strong> and regenerate from scratch.
+              <strong>
+                {selectedBatch?.department?.name} Sem {selectedBatch?.semester}
+              </strong>{" "}
+              and regenerate from scratch.
             </p>
             <p style={{ color: "#ef4444", fontSize: "13px" }}>This action cannot be undone.</p>
             <div style={{ display: "flex", gap: "10px", justifyContent: "flex-end", marginTop: "20px" }}>
@@ -205,7 +269,23 @@ function AdminTimetable() {
 
       {/* Status message */}
       {message && (
-        <div style={{ padding: "12px 16px", borderRadius: "6px", marginBottom: "20px", background: message.startsWith("✅") ? "#f0fdf4" : message.startsWith("⚠️") ? "#fffbeb" : message.startsWith("❌") ? "#fef2f2" : "#f8fafc", border: "1px solid #e2e8f0", color: "#334155", fontSize: "14px" }}>
+        <div
+          style={{
+            padding: "12px 16px",
+            borderRadius: "6px",
+            marginBottom: "20px",
+            background: message.startsWith("✅")
+              ? "#f0fdf4"
+              : message.startsWith("⚠️")
+              ? "#fffbeb"
+              : message.startsWith("❌")
+              ? "#fef2f2"
+              : "#f8fafc",
+            border: "1px solid #e2e8f0",
+            color: "#334155",
+            fontSize: "14px",
+          }}
+        >
           {message}
         </div>
       )}
@@ -220,8 +300,8 @@ function AdminTimetable() {
       )}
 
       {timetable && (
-        <>
-          <h2 style={{ marginBottom: "16px", color: "#1e293b" }}>
+        <div style={{ background: "#fff", border: "1px solid #e2e8f0", borderRadius: "10px", padding: "24px" }}>
+          <h2 style={{ marginBottom: "16px", color: "#1e293b", fontSize: "18px" }}>
             Timetable Preview — {selectedBatch?.department?.name} Sem {selectedBatch?.semester}
           </h2>
           {sortedDays.length === 0 && (
@@ -229,7 +309,15 @@ function AdminTimetable() {
           )}
           {sortedDays.map((day) => (
             <div key={day} style={{ marginBottom: "28px" }}>
-              <h3 style={{ marginBottom: "8px", color: "#1e293b", borderBottom: "2px solid #e2e8f0", paddingBottom: "6px" }}>
+              <h3
+                style={{
+                  marginBottom: "8px",
+                  color: "#1e293b",
+                  borderBottom: "2px solid #e2e8f0",
+                  paddingBottom: "6px",
+                  fontSize: "15px",
+                }}
+              >
                 {DAY_LABELS[day] || day}
               </h3>
               {timetable[day].length === 0 ? (
@@ -239,7 +327,19 @@ function AdminTimetable() {
                   <thead>
                     <tr style={{ background: "#f8fafc" }}>
                       {["Time", "Course", "Faculty", "Room", "Type"].map((h) => (
-                        <th key={h} style={{ padding: "10px 14px", textAlign: "left", fontWeight: 600, fontSize: "13px", color: "#475569", borderBottom: "2px solid #e2e8f0" }}>{h}</th>
+                        <th
+                          key={h}
+                          style={{
+                            padding: "10px 14px",
+                            textAlign: "left",
+                            fontWeight: 600,
+                            fontSize: "13px",
+                            color: "#475569",
+                            borderBottom: "2px solid #e2e8f0",
+                          }}
+                        >
+                          {h}
+                        </th>
                       ))}
                     </tr>
                   </thead>
@@ -247,13 +347,22 @@ function AdminTimetable() {
                     {timetable[day].map((s, i) => (
                       <tr key={i} style={{ background: i % 2 === 0 ? "#fff" : "#f8fafc" }}>
                         <td style={tdStyle}>{s.time}</td>
-                        <td style={tdStyle}><strong>{s.course}</strong></td>
+                        <td style={tdStyle}>
+                          <strong>{s.course}</strong>
+                        </td>
                         <td style={tdStyle}>{s.faculty}</td>
                         <td style={tdStyle}>{s.room}</td>
                         <td style={tdStyle}>
-                          <span style={{ padding: "2px 8px", borderRadius: "4px", fontSize: "12px", fontWeight: 500,
-                            background: s.type === "LAB" ? "#ede9fe" : "#dbeafe",
-                            color: s.type === "LAB" ? "#5b21b6" : "#1e40af" }}>
+                          <span
+                            style={{
+                              padding: "2px 8px",
+                              borderRadius: "4px",
+                              fontSize: "12px",
+                              fontWeight: 500,
+                              background: s.type === "LAB" ? "#ede9fe" : "#dbeafe",
+                              color: s.type === "LAB" ? "#5b21b6" : "#1e40af",
+                            }}
+                          >
                             {s.type}
                           </span>
                         </td>
@@ -264,9 +373,9 @@ function AdminTimetable() {
               )}
             </div>
           ))}
-        </>
+        </div>
       )}
-    </div>
+    </AppShell>
   );
 }
 
@@ -274,9 +383,9 @@ const tdStyle = { padding: "10px 14px", borderBottom: "1px solid #f1f5f9", color
 
 const btnStyle = (bg, disabled) => ({
   padding: "8px 16px",
-  background: disabled ? "#cbd5e1" : bg,
-  color: "#fff",
-  border: "none",
+  background: disabled ? "#f1f5f9" : bg,
+  color: disabled ? "#64748b" : "#fff",
+  border: disabled ? "1px solid #cbd5e1" : "none",
   borderRadius: "6px",
   cursor: disabled ? "not-allowed" : "pointer",
   fontWeight: 600,

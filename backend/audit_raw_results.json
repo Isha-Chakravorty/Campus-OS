@@ -1,0 +1,103 @@
+{
+  "auditResults": {
+    "timestamp": "2026-09-29T12:09:24.444Z",
+    "apiEndpoints": [],
+    "authMatrix": [
+      {
+        "test": "Admin valid login",
+        "expected": 200,
+        "actual": 200,
+        "pass": true
+      },
+      {
+        "test": "Admin wrong password",
+        "expected": 401,
+        "actual": 401,
+        "pass": true
+      },
+      {
+        "test": "Faculty valid login",
+        "expected": 200,
+        "actual": 200,
+        "pass": true
+      },
+      {
+        "test": "Faculty wrong password",
+        "expected": 401,
+        "actual": 401,
+        "pass": true
+      },
+      {
+        "test": "Student valid login",
+        "expected": 200,
+        "actual": 200,
+        "pass": true
+      },
+      {
+        "test": "Student wrong password",
+        "expected": 401,
+        "actual": 401,
+        "pass": true
+      },
+      {
+        "test": "Malformed credentials",
+        "expected": 401,
+        "actual": 401,
+        "pass": true
+      }
+    ],
+    "privilegeMatrix": [
+      {
+        "test": "Student accesses /api/approvals",
+        "expected": 403,
+        "actual": 403,
+        "pass": true
+      },
+      {
+        "test": "Faculty accesses /api/approvals",
+        "expected": 403,
+        "actual": 403,
+        "pass": true
+      },
+      {
+        "test": "Admin accesses /api/approvals",
+        "expected": 200,
+        "actual": 200,
+        "pass": true
+      },
+      {
+        "test": "Student runs simulation /api/simulation/run",
+        "expected": 403,
+        "actual": 403,
+        "pass": true
+      },
+      {
+        "test": "Faculty runs simulation /api/simulation/run",
+        "expected": 403,
+        "actual": 403,
+        "pass": true
+      },
+      {
+        "test": "Admin runs simulation /api/simulation/run",
+        "expected": 200,
+        "actual": 200,
+        "pass": true
+      },
+      {
+        "test": "Student resets demo /api/demo/reset",
+        "expected": 403,
+        "actual": 403,
+        "pass": true
+      },
+      {
+        "test": "Admin resets demo /api/demo/reset",
+        "expected": 200,
+        "actual": 200,
+        "pass": true
+      }
+    ],
+    "features": [],
+    "defects": []
+  },
+  "summary": "Completed"
+}

@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -11,8 +11,25 @@ function Login() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      try {
+        const decoded = jwtDecode(token);
+        if (!decoded.exp || decoded.exp * 1000 > Date.now()) {
+          const role = localStorage.getItem("role") || decoded?.role;
+          if (role === "ADMIN") navigate("/admin/dashboard", { replace: true });
+          else if (role === "FACULTY") navigate("/faculty/dashboard", { replace: true });
+          else navigate("/student/dashboard", { replace: true });
+        }
+      } catch {
+        // invalid token; allow login form
+      }
+    }
+  }, [navigate]);
+
   const handleLogin = async (e) => {
-    e.preventDefault();
+    if (e) e.preventDefault();
     setError("");
     setLoading(true);
 
@@ -44,6 +61,11 @@ function Login() {
     }
   };
 
+  const quickFill = (demoEmail, demoPass) => {
+    setEmail(demoEmail);
+    setPassword(demoPass);
+  };
+
   return (
     <div style={{
       minHeight: "100vh",
@@ -51,6 +73,7 @@ function Login() {
       alignItems: "center",
       justifyContent: "center",
       background: "linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 100%)",
+      padding: "20px",
     }}>
       <div style={{
         width: "100%",
@@ -65,7 +88,7 @@ function Login() {
           <div style={{ fontSize: "32px", marginBottom: "8px" }}>🎓</div>
           <h2 style={{ margin: 0, fontSize: "22px", color: "#0f172a" }}>Smart Campus</h2>
           <p style={{ margin: "6px 0 0", color: "#64748b", fontSize: "14px" }}>
-            Timetabling System
+            Timetabling & Resource Allocation System
           </p>
         </div>
 
@@ -128,8 +151,38 @@ function Login() {
           </button>
         </form>
 
+        {/* Demo Quick Access */}
+        <div style={{ marginTop: "24px", paddingTop: "20px", borderTop: "1px solid #e2e8f0" }}>
+          <div style={{ fontSize: "11px", fontWeight: 700, textTransform: "uppercase", color: "#94a3b8", marginBottom: "8px", textAlign: "center" }}>
+            Demo Quick Access
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "8px" }}>
+            <button
+              type="button"
+              onClick={() => quickFill("admin@campus.edu", "admin123")}
+              style={quickBtnStyle("#dbeafe", "#1e40af")}
+            >
+              Admin
+            </button>
+            <button
+              type="button"
+              onClick={() => quickFill("faculty@campus.edu", "faculty123")}
+              style={quickBtnStyle("#d1fae5", "#065f46")}
+            >
+              Faculty
+            </button>
+            <button
+              type="button"
+              onClick={() => quickFill("student@campus.edu", "student123")}
+              style={quickBtnStyle("#fef3c7", "#92400e")}
+            >
+              Student
+            </button>
+          </div>
+        </div>
+
         <p style={{ textAlign: "center", marginTop: "24px", fontSize: "12px", color: "#94a3b8" }}>
-          Contact your administrator for account access.
+          SRMIST Kattankulathur Campus Management
         </p>
       </div>
     </div>
@@ -154,5 +207,16 @@ const inputStyle = {
   boxSizing: "border-box",
   transition: "border-color 0.15s",
 };
+
+const quickBtnStyle = (bg, color) => ({
+  padding: "6px 8px",
+  borderRadius: "6px",
+  background: bg,
+  border: "none",
+  color: color,
+  fontSize: "12px",
+  fontWeight: 600,
+  cursor: "pointer",
+});
 
 export default Login;

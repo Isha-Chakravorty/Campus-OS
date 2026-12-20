@@ -1,0 +1,306 @@
+[
+  {
+    "method": "GET",
+    "endpoint": "/api/health",
+    "auth": "None",
+    "role": "Public",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/system/status",
+    "auth": "None",
+    "role": "Public",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/demo/scenarios",
+    "auth": "None",
+    "role": "Public",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/demo/reset",
+    "auth": "JWT",
+    "role": "ADMIN",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/login",
+    "auth": "None",
+    "role": "Public",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/me",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/users",
+    "auth": "JWT",
+    "role": "ADMIN",
+    "status": 201,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/departments",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/departments",
+    "auth": "JWT",
+    "role": "ADMIN",
+    "status": 201,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/courses",
+    "auth": "JWT",
+    "role": "ADMIN",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/courses",
+    "auth": "JWT",
+    "role": "ADMIN",
+    "status": 500,
+    "result": "FAIL"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/rooms",
+    "auth": "JWT",
+    "role": "ADMIN",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/rooms",
+    "auth": "JWT",
+    "role": "ADMIN",
+    "status": 201,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/batch",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/batches",
+    "auth": "JWT",
+    "role": "ADMIN",
+    "status": 201,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/timetable/faculty",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/timetable/batch/1",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/timetable/timeslots",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/admin/room",
+    "auth": "JWT",
+    "role": "ADMIN",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/admin/course",
+    "auth": "JWT",
+    "role": "ADMIN",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/admin/faculty",
+    "auth": "JWT",
+    "role": "ADMIN",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/spaces",
+    "auth": "None",
+    "role": "Public",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/spaces/1",
+    "auth": "None",
+    "role": "Public",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/spaces/1/check-availability",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/bookings/request",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 201,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/bookings/request",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/bookings",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/bookings/1",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/approvals",
+    "auth": "JWT",
+    "role": "ADMIN",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/conflicts",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/resources/utilization",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/audit",
+    "auth": "JWT",
+    "role": "ADMIN",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/intelligence/recommend",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/intelligence/resolve-conflict",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/intelligence/insights",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/intelligence/query",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/intelligence/recommendation/1",
+    "auth": "JWT",
+    "role": "Authenticated",
+    "status": 200,
+    "result": "PASS"
+  },
+  {
+    "method": "POST",
+    "endpoint": "/api/simulation/run",
+    "auth": "JWT",
+    "role": "ADMIN",
+    "status": 200,
+    "result": "PASS"
+  }
+]

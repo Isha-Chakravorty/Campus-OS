@@ -7,6 +7,207 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// ==========================================
+// 1. SRM CAMPUS & SPATIAL HIERARCHY
+// ==========================================
+
+model Campus {
+  id                 Int                @id @default(autoincrement())
+  name               String             @unique
+  code               String             @unique
+  city               String             @default("Kattankulathur")
+  state              String             @default("Tamil Nadu")
+  country            String             @default("India")
+  acres              Float?
+  description        String?
+  sourceId           String?
+  verificationStatus VerificationStatus @default(VERIFIED_OFFICIAL)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  buildings Building[]
+}
+
+model Building {
+  id                 Int                @id @default(autoincrement())
+  name               String             @unique
+  code               String             @unique
+  type               BuildingType       @default(ACADEMIC)
+  floorsCount        Int?
+  description        String?
+  address            String?
+  latitude           Float?
+  longitude          Float?
+  campusId           Int
+  sourceId           String?
+  verificationStatus VerificationStatus @default(VERIFIED_OFFICIAL)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  campus Campus  @relation(fields: [campusId], references: [id])
+  floors Floor[]
+  spaces Space[]
+  rooms  Room[]
+}
+
+model Floor {
+  id                 Int                @id @default(autoincrement())
+  buildingId         Int
+  floorNumber        Int
+  name               String
+  sourceId           String?
+  verificationStatus VerificationStatus @default(VERIFIED_OFFICIAL)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  building Building @relation(fields: [buildingId], references: [id])
+  spaces   Space[]
+
+  @@unique([buildingId, floorNumber])
+}
+
+model Space {
+  id                 Int                @id @default(autoincrement())
+  name               String             @unique
+  code               String             @unique
+  type               SpaceType
+  capacity           Int
+  isLab              Boolean            @default(false)
+  isActive           Boolean            @default(true)
+  description        String?
+  facilities         String?
+  buildingId         Int
+  floorId            Int?
+  sourceId           String?
+  verificationStatus VerificationStatus @default(VERIFIED_OFFICIAL)
+  availabilityMode   AvailabilityMode   @default(SCHEDULE_DRIVEN)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  building        Building         @relation(fields: [buildingId], references: [id])
+  floor           Floor?           @relation(fields: [floorId], references: [id])
+  equipments      Equipment[]
+  bookingRequests BookingRequest[]
+  bookings        Booking[]
+  room            Room?
+}
+
+// ==========================================
+// 2. RESOURCE INVENTORY & EQUIPMENT
+// ==========================================
+
+model Equipment {
+  id                 Int                @id @default(autoincrement())
+  name               String
+  category           ResourceCategory   @default(EQUIPMENT)
+  quantity           Int                @default(1)
+  spaceId            Int?
+  status             EquipmentStatus    @default(OPERATIONAL)
+  sourceId           String?
+  verificationStatus VerificationStatus @default(VERIFIED_OFFICIAL)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  space       Space?                @relation(fields: [spaceId], references: [id])
+  allocations EquipmentAllocation[]
+}
+
+model EquipmentAllocation {
+  id               Int      @id @default(autoincrement())
+  equipmentId      Int
+  quantity         Int      @default(1)
+  bookingId        Int?
+  bookingRequestId Int?
+  createdAt        DateTime @default(now())
+
+  equipment      Equipment       @relation(fields: [equipmentId], references: [id])
+  booking        Booking?        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  bookingRequest BookingRequest? @relation(fields: [bookingRequestId], references: [id], onDelete: Cascade)
+}
+
+// ==========================================
+// 3. BOOKING & APPROVAL WORKFLOW
+// ==========================================
+
+model BookingRequest {
+  id                 Int                @id @default(autoincrement())
+  title              String
+  description        String?
+  spaceId            Int
+  userId             Int
+  eventDate          String
+  startTime          String
+  endTime            String
+  status             RequestStatus      @default(PENDING)
+  expectedAttendees  Int?
+  sourceId           String?
+  verificationStatus VerificationStatus @default(DEMO_DATA)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  space                Space                 @relation(fields: [spaceId], references: [id])
+  user                 User                  @relation(fields: [userId], references: [id])
+  approval             Approval?
+  booking              Booking?
+  equipmentAllocations EquipmentAllocation[]
+}
+
+model Approval {
+  id                 Int                @id @default(autoincrement())
+  bookingRequestId   Int                @unique
+  reviewedById       Int
+  decision           ApprovalDecision
+  remarks            String?
+  sourceId           String?
+  verificationStatus VerificationStatus @default(DEMO_DATA)
+  createdAt          DateTime           @default(now())
+
+  bookingRequest BookingRequest @relation(fields: [bookingRequestId], references: [id])
+  reviewedBy     User           @relation(fields: [reviewedById], references: [id])
+}
+
+model Booking {
+  id                 Int                @id @default(autoincrement())
+  title              String
+  spaceId            Int
+  userId             Int
+  bookingRequestId   Int?               @unique
+  date               String
+  startTime          String
+  endTime            String
+  status             BookingStatus      @default(CONFIRMED)
+  sourceId           String?
+  verificationStatus VerificationStatus @default(DEMO_DATA)
+  createdAt          DateTime           @default(now())
+
+  space                Space                 @relation(fields: [spaceId], references: [id])
+  user                 User                  @relation(fields: [userId], references: [id])
+  bookingRequest       BookingRequest?       @relation(fields: [bookingRequestId], references: [id])
+  equipmentAllocations EquipmentAllocation[]
+}
+
+// ==========================================
+// 3B. AUDIT LOGGING
+// ==========================================
+
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  action    String
+  entity    String
+  entityId  Int?
+  actorId   Int?
+  actorName String?
+  actorRole String?
+  metadata  String?
+  timestamp DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id])
+}
+
+// ==========================================
+// 4. USER & ACCESS CONTROL
+// ==========================================
+
 model User {
   id        Int      @id @default(autoincrement())
   name      String
@@ -16,9 +217,18 @@ model User {
   createdAt DateTime @default(now())
   batchId   Int?
   facultyId Int?
-  batch     Batch?   @relation(fields: [batchId], references: [id])
-  faculty   Faculty? @relation(fields: [facultyId], references: [id])
+
+  batch           Batch?           @relation(fields: [batchId], references: [id])
+  faculty         Faculty?         @relation(fields: [facultyId], references: [id])
+  bookingRequests BookingRequest[]
+  approvalsGiven  Approval[]
+  bookings        Booking[]
+  auditLogs       AuditLog[]
 }
+
+// ==========================================
+// 5. ACADEMIC STRUCTURE (PRESERVED & ENHANCED)
+// ==========================================
 
 model Department {
   id        Int       @id @default(autoincrement())
@@ -70,14 +280,23 @@ model Batch {
   users        User[]
 }
 
+// ==========================================
+// 6. ROOM & TIMETABLE (BACKWARD COMPATIBLE)
+// ==========================================
+
 model Room {
-  id        Int              @id @default(autoincrement())
-  name      String           @unique
-  type      RoomType
-  capacity  Int
-  createdAt DateTime         @default(now())
-  isLab     Boolean          @default(false)
-  timetable TimetableEntry[]
+  id         Int              @id @default(autoincrement())
+  name       String           @unique
+  type       RoomType
+  capacity   Int
+  createdAt  DateTime         @default(now())
+  isLab      Boolean          @default(false)
+  buildingId Int?
+  spaceId    Int?             @unique
+  timetable  TimetableEntry[]
+
+  building Building? @relation(fields: [buildingId], references: [id])
+  space    Space?    @relation(fields: [spaceId], references: [id])
 }
 
 model TimeSlot {
@@ -118,6 +337,10 @@ model FacultyAvailability {
   @@unique([facultyId, timeSlotId])
 }
 
+// ==========================================
+// 7. ENUMS
+// ==========================================
+
 enum Role {
   ADMIN
   STUDENT
@@ -140,4 +363,75 @@ enum Day {
   WED
   THU
   FRI
+}
+
+enum BuildingType {
+  ACADEMIC
+  ADMINISTRATIVE
+  AUDITORIUM_COMPLEX
+  LIBRARY
+  HOSPITAL_MEDICAL
+  SPORTS_COMPLEX
+  HOSTEL
+}
+
+enum SpaceType {
+  CLASSROOM
+  LAB
+  AUDITORIUM
+  SEMINAR_HALL
+  CONFERENCE_HALL
+  MEETING_ROOM
+  LIBRARY_SPACE
+  SPORTS_FACILITY
+  OTHER
+}
+
+enum ResourceCategory {
+  SPACES
+  LABS
+  EVENT_VENUES
+  EQUIPMENT
+  LIBRARY
+  SPORTS
+  TRANSPORT
+  OTHER
+}
+
+enum EquipmentStatus {
+  OPERATIONAL
+  MAINTENANCE
+  DECOMMISSIONED
+}
+
+enum AvailabilityMode {
+  SCHEDULE_DRIVEN
+  BOOKING_REQUIRED
+  OPEN_ACCESS
+  RESTRICTED
+}
+
+enum RequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum ApprovalDecision {
+  APPROVED
+  REJECTED
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+enum VerificationStatus {
+  VERIFIED_OFFICIAL
+  VERIFIED_SECONDARY
+  DEMO_DATA
+  UNKNOWN
 }
